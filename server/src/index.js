@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import firesRouter from "./routes/fires.js";
 
 // Load the .env that lives in the project root (one level above /server)
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -25,3 +26,5 @@ app.get("/api/health", (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+app.use("/api/fires", firesRouter);
