@@ -4,7 +4,7 @@ import { MapboxOverlay } from "@deck.gl/mapbox";
 import { ScatterplotLayer } from "@deck.gl/layers";
 import "maplibre-gl/dist/maplibre-gl.css";
 
-const MAP_STYLE = "https://tiles.openfreemap.org/styles/bright";
+const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 
 // Bridges a deck.gl overlay into the MapLibre map
 function DeckOverlay(props) {
@@ -37,21 +37,21 @@ function readBounds(map) {
   ];
 }
 
-export default function FireMap({ fires, onBoundsChange }) {
+export default function FireMap({ features, onBoundsChange }) {
   const layers = useMemo(
     () => [
       new ScatterplotLayer({
         id: "fires",
-        data: fires?.features ?? [],
+        data: features,
         pickable: true,
         radiusUnits: "pixels",
         getPosition: (d) => d.geometry.coordinates,
         getRadius: (d) => Math.min(14, 2.5 + Math.sqrt(d.properties.frp)),
         getFillColor: (d) => colorByAge(d.properties.acquiredAt),
-        updateTriggers: { getFillColor: fires?.metadata?.fetchedAt },
+        // updateTriggers: { getFillColor: fires?.metadata?.fetchedAt },
       }),
     ],
-    [fires]
+    [features]
   );
 
   return (
